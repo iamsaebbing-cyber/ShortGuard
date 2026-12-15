@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  packageNames: 이 4개 앱의 화면만 감시합니다. (다른 앱 화면은 읽지 않음)
+  flagReportViewIds: 화면 요소의 뷰 ID(예: reel_recycler)를 받기 위해 필요
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/service_description"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="300"
+    android:packageNames="com.google.android.youtube,com.instagram.android,com.kakao.talk,com.nhn.android.search" />
