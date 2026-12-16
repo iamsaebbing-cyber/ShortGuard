@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +30,16 @@ jobs:
         with:
           name: ShortGuard-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      # 폰에서 바로 받을 수 있도록 '최신 빌드' 릴리스에 APK를 올림
+      - name: 릴리스에 APK 올리기
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ShortGuard.apk
+          gh release delete latest-build -y --cleanup-tag || true
+          gh release create latest-build ShortGuard.apk \
+            --title "숏폼 가드 최신 빌드" \
+            --notes "휴대폰에서 ShortGuard.apk를 눌러 받은 뒤 설치하세요." \
+            --target "${{ github.sha }}" --latest
