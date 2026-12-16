@@ -4,17 +4,21 @@ package com.shortguard
  * 앱별 숏폼 감지 규칙.
  *
  * viewIds          : 이 ID를 가진 요소가 화면에 보이면 숏폼 화면으로 판단
- * selectedTabTexts : 이 이름의 탭이 '선택된 상태'이면 숏폼 화면으로 판단
+ * selectedTabTexts : 이 이름의 탭/버튼이 '선택된 상태'이면 숏폼 화면으로 판단
+ * clickTexts       : 이 이름의 버튼을 '누르는 순간' 숏폼 진입으로 판단
+ * escapeTabText    : 차단할 때 뒤로 가기 대신 이 이름의 탭을 대신 눌러 줌 (없으면 뒤로 가기)
  *
- * ⚠ 아래 값들은 '추정값'입니다. 앱이 업데이트되면 바뀔 수 있으므로
+ * ⚠ 뷰 ID는 '추정값'입니다. 앱이 업데이트되면 바뀔 수 있으므로
  *   앱의 [탐색 모드]로 실제 화면의 뷰 ID를 확인한 뒤 고쳐 주세요.
  */
 data class AppRule(
     val key: String,
     val packageName: String,
     val label: String,
-    val viewIds: List<String>,
-    val selectedTabTexts: List<String>,
+    val viewIds: List<String> = emptyList(),
+    val selectedTabTexts: List<String> = emptyList(),
+    val clickTexts: List<String> = emptyList(),
+    val escapeTabText: String? = null,
 )
 
 object Rules {
@@ -41,18 +45,20 @@ object Rules {
             selectedTabTexts = listOf("릴스", "Reels"),
         ),
         AppRule(
+            // 카카오톡 '지금' 탭 안의 [오픈채팅] [숏폼] 버튼 중 [숏폼]만 막음
             key = "kakao",
             packageName = "com.kakao.talk",
-            label = "카카오톡 숏폼(지금 탭)",
-            viewIds = emptyList(), // 탐색 모드로 숏폼 플레이어 ID를 찾으면 여기에 추가
-            selectedTabTexts = listOf("지금"), // 지금 탭 전체가 막힘(오픈채팅 포함)
+            label = "카카오톡 숏폼",
+            selectedTabTexts = listOf("숏폼"),
+            clickTexts = listOf("숏폼"),
+            escapeTabText = "오픈채팅",
         ),
         AppRule(
             key = "naver",
             packageName = "com.nhn.android.search",
             label = "네이버 클립",
-            viewIds = emptyList(), // 탐색 모드로 클립 플레이어 ID를 찾으면 여기에 추가
             selectedTabTexts = listOf("클립"),
+            clickTexts = listOf("클립"),
         ),
     )
 
