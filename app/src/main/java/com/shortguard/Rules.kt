@@ -33,6 +33,7 @@ object Rules {
                 "com.google.android.youtube:id/reel_watch_player",
             ),
             selectedTabTexts = listOf("Shorts"),
+            clickTexts = listOf("Shorts"), // 태블릿 옆 메뉴의 Shorts 버튼도 누르는 순간 감지
         ),
         AppRule(
             key = "instagram",
@@ -43,6 +44,7 @@ object Rules {
                 "com.instagram.android:id/clips_viewer_container",
             ),
             selectedTabTexts = listOf("릴스", "Reels"),
+            clickTexts = listOf("릴스", "Reels"),
         ),
         AppRule(
             // 카카오톡 '지금' 탭 안의 [오픈채팅] [숏폼] 버튼 중 [숏폼]만 막음

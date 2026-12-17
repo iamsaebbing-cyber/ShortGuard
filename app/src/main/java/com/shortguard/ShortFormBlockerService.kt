@@ -60,8 +60,7 @@ class ShortFormBlockerService : AccessibilityService() {
         if (!isNewScreen && now - lastScanAt < SCAN_INTERVAL_MS) return
         lastScanAt = now
 
-        val root = rootInActiveWindow ?: return
-        if (root.packageName?.toString() != pkg) return
+        val root = rootFor(pkg) ?: return
 
         // 탐색 모드: 차단하지 않고, 화면의 뷰 ID만 기록
         if (prefs.exploreMode) {
@@ -99,8 +98,7 @@ class ShortFormBlockerService : AccessibilityService() {
 
     /** 화면에서 label 글자를 가진 버튼을 찾아 대신 눌러 줌 (예: 카카오톡 [오픈채팅]) */
     private fun clickByLabel(label: String, pkg: String): Boolean {
-        val root = rootInActiveWindow ?: return false
-        if (root.packageName?.toString() != pkg) return false
+        val root = rootFor(pkg) ?: return false
         for (node in root.findAccessibilityNodeInfosByText(label)) {
             if (!hasLabel(node, label)) continue
             var target: AccessibilityNodeInfo? = node
@@ -114,6 +112,22 @@ class ShortFormBlockerService : AccessibilityService() {
             ) return true
         }
         return false
+    }
+
+    /**
+     * 대상 앱의 화면(창)을 찾음.
+     * 태블릿은 작업표시줄·분할 화면·팝업 창 때문에 '활성 창'이 대상 앱이 아닐 수 있어서,
+     * 활성 창이 아니면 화면에 떠 있는 모든 창을 뒤져 대상 앱의 창을 찾는다.
+     */
+    private fun rootFor(pkg: String): AccessibilityNodeInfo? {
+        rootInActiveWindow?.let { if (it.packageName?.toString() == pkg) return it }
+        return try {
+            windows.firstNotNullOfOrNull { w ->
+                w.root?.takeIf { it.packageName?.toString() == pkg }
+            }
+        } catch (e: Exception) {
+            null
+        }
     }
 
     private fun showBlockPage(rule: AppRule) {
