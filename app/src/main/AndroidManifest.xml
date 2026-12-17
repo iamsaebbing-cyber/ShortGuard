@@ -15,6 +15,12 @@
             </intent-filter>
         </activity>
 
+        <!-- 앱 안의 사용 설명서 -->
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false"
+            android:label="사용 설명서" />
+
         <!-- 숏폼을 막았을 때 3초간 뜨는 전체 화면 차단 페이지 -->
         <activity
             android:name=".BlockedActivity"

@@ -18,6 +18,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("explore", false)
         set(value) { sp.edit().putBoolean("explore", value).apply() }
 
+    /** 사용 설명서를 한 번이라도 봤는지 (처음 실행 때 자동으로 띄우기용) */
+    var tutorialSeen: Boolean
+        get() = sp.getBoolean("tutorial_seen", false)
+        set(value) { sp.edit().putBoolean("tutorial_seen", value).apply() }
+
     /** 켜면 전체 화면 차단 페이지, 끄면 하단 짧은 알림만 */
     var showBlockPage: Boolean
         get() = sp.getBoolean("block_page", true)

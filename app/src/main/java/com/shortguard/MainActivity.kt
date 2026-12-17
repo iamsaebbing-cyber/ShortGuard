@@ -30,6 +30,10 @@ class MainActivity : Activity() {
         }
 
         root.addView(text("숏폼 가드", 24f, bold = true))
+        root.addView(Button(this).apply {
+            text = "사용 설명서 보기 (설치·설정·문제 해결)"
+            setOnClickListener { startActivity(Intent(this@MainActivity, TutorialActivity::class.java)) }
+        })
         root.addView(text(DISCLOSURE, 14f))
 
         statusText = text("", 15f, bold = true)
@@ -79,6 +83,12 @@ class MainActivity : Activity() {
         root.addView(exploreText)
 
         setContentView(ScrollView(this).apply { addView(root) })
+
+        // 처음 실행할 때는 사용 설명서를 자동으로 띄움
+        if (!prefs.tutorialSeen) {
+            prefs.tutorialSeen = true
+            startActivity(Intent(this, TutorialActivity::class.java))
+        }
     }
 
     override fun onResume() {
